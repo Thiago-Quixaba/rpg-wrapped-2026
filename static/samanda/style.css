@@ -336,3 +336,42 @@ h1 em, .locked h1 em { font-style: normal; color: var(--accent); }
     .controls { padding-top: 5px; }
     .control-center { gap: 2px; }
 }
+
+
+/* Resumo final: rótulos recebem o espaço restante, sem quebrar palavras. */
+.recap {
+    container-type: inline-size;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+.recap-group dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 6px;
+    align-items: baseline;
+}
+.recap-group dt {
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+    hyphens: none;
+}
+.recap-group dd { white-space: nowrap; text-align: right; }
+.recap-group:first-child dl > div {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+}
+.recap-group:first-child dd { text-align: left; }
+/* Duas colunas na jornada dão folga aos nomes nos celulares. */
+@container (max-width: 350px) {
+    .recap-group:first-child dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; }
+}
+@container (max-width: 255px) {
+    .recap-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+    .recap-group:first-child dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; }
+    .recap-group dl > div { column-gap: 4px; }
+}

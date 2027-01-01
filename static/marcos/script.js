@@ -101,6 +101,8 @@
         }
         target.setProperty('animation', 'none');
         target.setProperty('transition', 'none');
+        target.setProperty('-webkit-text-size-adjust', 'none');
+        target.setProperty('text-size-adjust', 'none');
     }
 
     async function captureSlide(slide) {
@@ -136,6 +138,34 @@
                 copy.replaceWith(bar);
             }
         });
+
+        if (slide.classList.contains('finale')) {
+            const flow = clone.querySelectorAll('.finale-content, .finale-layout, .finale-message, .recap, .recap-grid, .recap-group, .recap-group dl, .recap-group dl > div, .recap-group dt, .recap-group dd');
+            flow.forEach(element => {
+                for (const property of ['height', 'block-size', 'min-height', 'min-block-size', 'max-height', 'max-block-size']) {
+                    element.style.removeProperty(property);
+                }
+                element.style.setProperty('height', 'auto');
+                element.style.setProperty('min-height', '0');
+                element.style.setProperty('max-height', 'none');
+                if (element.matches('.finale-layout, .recap-grid, .recap-group dl, .recap-group dl > div')) {
+                    element.style.setProperty('grid-template-rows', 'none');
+                    element.style.setProperty('grid-auto-rows', 'auto');
+                }
+                if (element.matches('.recap-grid, .recap-group, .recap-group dl, .recap-group dl > div, .recap-group dt, .recap-group dd')) {
+                    for (const property of ['width', 'inline-size', 'min-width', 'min-inline-size', 'max-width', 'max-inline-size']) {
+                        element.style.removeProperty(property);
+                    }
+                    element.style.setProperty('width', 'auto');
+                    element.style.setProperty('min-width', '0');
+                    element.style.setProperty('max-width', 'none');
+                }
+                if (element.matches('.recap-group dl > div') && element.closest('.recap-group') !== clone.querySelector('.recap-group')) {
+                    element.style.setProperty('grid-template-columns', 'minmax(0, 1fr) max-content');
+                }
+            });
+        }
+
         clone.style.setProperty('width', `${width}px`);
         clone.style.setProperty('height', `${height}px`);
         clone.style.setProperty('min-height', '0');
@@ -144,7 +174,7 @@
         clone.style.setProperty('position', 'relative');
         clone.querySelectorAll('button').forEach(button => { button.style.visibility = 'hidden'; });
         const wrapper = document.createElement('div');
-        wrapper.style.cssText = `width:${width}px;height:${height}px;margin:0;overflow:hidden;`;
+        wrapper.style.cssText = `width:${width}px;height:${height}px;margin:0;overflow:hidden;-webkit-text-size-adjust:none;text-size-adjust:none;`;
         const styles = document.createElement('style');
         styles.textContent = pseudoRules.join('\n');
         wrapper.append(styles, clone);
