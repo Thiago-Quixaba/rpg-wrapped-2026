@@ -10,62 +10,67 @@ def home():
     return "Use o link individual da sua retrospectiva."
 
 
-@app.get("/4a67")
+@app.get("/retrospectiva")
+def home():
+    return "Use o link individual da sua retrospectiva."
+
+
+@app.get("/retrospectiva/4a67")
 def joao_guilherme():
     return render_template("joao-guilherme/index.html")
 
 
-@app.get("/6c756973")
+@app.get("/retrospectiva/6c756973")
 def luiz():
     return render_template("luiz/index.html")
 
 
-@app.get("/706564726f")
+@app.get("/retrospectiva/706564726f")
 def pedro():
     return render_template("pedro/index.html")
 
 
-@app.get("/73616d")
+@app.get("/retrospectiva/73616d")
 def samanda():
     return render_template("samanda/index.html")
 
 
-@app.get("/6d6174657573")
+@app.get("/retrospectiva/6d6174657573")
 def mateus():
     return render_template("mateus/index.html")
 
 
-@app.get("/73616d75656c")
+@app.get("/retrospectiva/73616d75656c")
 def samuel():
     return render_template("samuel/index.html")
 
 
-@app.get("/66656c6173")
+@app.get("/retrospectiva/66656c6173")
 def felipe():
     return render_template("felipe/index.html")
 
 
-@app.get("/6d6172636f73")
+@app.get("/retrospectiva/6d6172636f73")
 def marcos():
     return render_template("marcos/index.html")
 
 
-@app.get("/6a70")
+@app.get("/retrospectiva/6a70")
 def joao_pedro():
     return render_template("joao-pedro/index.html")
 
 
-@app.get("/6672616e")
+@app.get("/retrospectiva/6672616e")
 def francis():
     return render_template("francis/index.html")
 
 
-@app.get("/7065647261")
+@app.get("/retrospectiva/7065647261")
 def flavio():
     return render_template("flavio/index.html")
 
 
-@app.get("/6d616e6479")
+@app.get("/retrospectiva/6d616e6479")
 def amanda():
     return render_template("amanda/index.html")
 
