@@ -11,7 +11,7 @@ def home():
 
 
 @app.get("/retrospectiva")
-def home():
+def retrospectiva():
     return "Use o link individual da sua retrospectiva."
 
 
